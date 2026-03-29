@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Key</title>
+</head>
+<body style="text-align:center; font-family:sans-serif;">
+
+<h1>🔥 สร้างคีย์</h1>
+
+<button onclick="genKey()" style="padding:15px 30px; font-size:18px;">
+  GENERATE KEY
+</button>
+
+<h2 id="result"></h2>
+
+<script>
+async function genKey() {
+  document.getElementById("result").innerText = "กำลังสร้าง...";
+
+  const res = await fetch("/api/generate");
+  const data = await res.json();
+
+  if (data.status) {
+    document.getElementById("result").innerText = "✅ " + data.key;
+  } else {
+    document.getElementById("result").innerText = "❌ error";
+  }
+}
+</script>
+
+</body>
+</html>
